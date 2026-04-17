@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "framework": null,
+  "rewrites": [{ "source": "/health", "destination": "/api/health" }],
+  "functions": {
+    "api/index.mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    },
+    "api/[[...slug]].mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    },
+    "api/health.mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    },
+    "api/zoho/health.mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    },
+    "api/zoho/connect.mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    },
+    "api/zoho/callback.mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    },
+    "api/zoho/resources.mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    },
+    "api/zoho/services.mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    },
+    "api/zoho/disconnect.mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    },
+    "api/zoho/sync-booking.mjs": {
+      "runtime": "@vercel/node@5.7.10"
+    }
+  }
+}
