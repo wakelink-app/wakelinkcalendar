@@ -1,0 +1,87 @@
+{
+  "expo": {
+    "name": "Wakelink",
+    "slug": "WakelinkAppDevelopment",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#00B4DB",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": [
+      "assets/**/*",
+      "**/*.png",
+      "**/*.jpg",
+      "**/*.jpeg",
+      "**/*.gif",
+      "**/*.webp",
+      "**/*.mp3",
+      "**/*.wav",
+      "**/*.mp4",
+      "**/*.svg"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wakelink.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Wakelink needs your photos and videos to create streams.",
+        "NSLocationWhenInUseUsageDescription": "Wakelink needs your location to find jet ski owners near you.",
+        "NSSupportsLiveActivities": true,
+        "LSApplicationQueriesSchemes": [
+          "googlegmail",
+          "maps",
+          "comgooglemaps",
+          "http",
+          "https",
+          "whatsapp"
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#00B4DB"
+      },
+      "package": "com.wakelink.app",
+      "queries": {
+        "package": [
+          "com.google.android.gm"
+        ],
+        "intent": [
+          {
+            "action": "android.intent.action.SENDTO",
+            "data": "mailto:"
+          }
+        ]
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "wakelink",
+    "plugins": [
+      "expo-router",
+      "expo-video",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Wakelink needs your photos and videos to create streams.",
+          "savePhotosPermission": "Wakelink saves media you choose to share.",
+          "isAccessMediaLocationEnabled": true,
+          "granularPermissions": ["photo", "video"]
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9d2ab9be-866b-41d8-a622-14e076926924"
+      }
+    }
+  }
+}

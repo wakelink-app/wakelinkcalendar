@@ -1,0 +1,13 @@
+/** Prefab description templates (name placeholder `{name}`). */
+export const OWNER_LISTING_DESCRIPTION_TEMPLATES = [
+  'Experience the thrill of the {name} as you cruise through the crystal-clear waters of Miami Beach. This powerful jet ski offers an exhilarating ride with smooth handling and impressive speed. Perfect for exploring the beautiful coastline and feeling the ocean breeze.',
+  "The {name} is your ticket to an unforgettable Miami adventure. With its sleek design and powerful engine, you'll glide effortlessly across the turquoise waters. Feel the freedom as you navigate through the waves and discover hidden gems along the coast.",
+  "Get ready for an amazing ride on the {name}! This jet ski combines performance and style, making it perfect for exploring Miami's stunning waterways. Whether you're a beginner or experienced rider, you'll love the smooth handling and responsive controls.",
+  "Hop on the {name} and discover why Miami Beach is a jet ski paradise. This well-maintained machine delivers an incredible experience with its powerful acceleration and stable ride. Perfect for sightseeing, wave jumping, or just cruising along the coast.",
+  "The {name} offers an exceptional Miami Beach experience. Feel the power as you zip across the water, taking in breathtaking views of the coastline. With its reliable performance and comfortable ride, this jet ski is ready to create lasting memories.",
+  "Experience Miami like never before on the {name}. This jet ski provides the perfect blend of speed, agility, and comfort for your ocean adventure. Navigate through the beautiful waters and enjoy the stunning views of Miami's iconic shoreline.",
+  "The {name} is built for adventure in Miami's pristine waters. With excellent maneuverability and powerful performance, you'll have an incredible time exploring the coastline. Feel the excitement as you ride the waves and soak in the Miami sunshine.",
+  "Take on Miami Beach with the {name}! This jet ski delivers an exciting ride with smooth handling and impressive speed. Perfect for exploring the area's beautiful waters and experiencing the thrill of ocean riding.",
+  "The {name} brings the Miami Beach experience to life. With its powerful engine and sleek design, you'll enjoy an exhilarating ride through crystal-clear waters. Discover the beauty of the coastline while feeling the ocean spray on your face.",
+  "Get ready for an epic Miami adventure on the {name}! This jet ski offers outstanding performance and reliability for your ocean journey. Whether you're cruising along the coast or catching some waves, you're in for an amazing experience.",
+];

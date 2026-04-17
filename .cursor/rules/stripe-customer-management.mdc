@@ -1,0 +1,73 @@
+---
+alwaysApply: true
+description: Stripe customer management rules - one customer per user
+---
+
+# Stripe Customer Management Rules
+
+## Critical Rule: ONE Stripe Customer Per App User
+
+**You must have ONE Stripe customer per app user, forever.**
+
+### Why This Matters
+
+If you accidentally create duplicate customers (or use email lookup that creates duplicates), you'll get payment method ownership mismatches:
+- Payment method belongs to Customer A
+- PaymentIntent uses Customer B
+- Result: Stripe error "payment_method belongs to a different customer"
+
+### Implementation Rules
+
+1. **Store `stripe_customer_id` in Supabase `user_profiles` table**
+   - One customer ID per user, stored permanently
+   - Never create a new customer if one already exists
+
+2. **When creating Stripe customers:**
+   ```javascript
+   // ✅ CORRECT: Check DB first
+   const existingCustomer = await getCustomerFromDB(userId);
+   if (existingCustomer) {
+     return existingCustomer; // Use existing
+   }
+   // Only create if doesn't exist
+   const newCustomer = await stripe.customers.create({...});
+   await saveCustomerToDB(userId, newCustomer.id);
+   ```
+
+3. **When listing payment methods:**
+   - ALWAYS filter by the user's stored `stripe_customer_id`
+   - Never use email lookup (can create duplicates)
+   - Never list all customers and filter client-side
+
+4. **When creating PaymentIntent:**
+   - Retrieve payment method first: `const pm = await stripe.paymentMethods.retrieve(pmId)`
+   - Check PM's customer: `const pmCustomer = typeof pm.customer === "string" ? pm.customer : pm.customer?.id`
+   - Use PM's customer (source of truth): `customer: pmCustomer || dbCustomerId`
+   - If PM has no customer → attach it first, then create PaymentIntent
+
+### Debugging Checklist
+
+When PaymentIntent creation fails with "belongs to different customer":
+
+1. Log DB customer: `console.log("DB stripeCustomerId:", stripeCustomerId)`
+2. Log PM customer: `const pm = await stripe.paymentMethods.retrieve(pmId); console.log("PM customer:", pm.customer)`
+3. If they don't match → that's the bug
+4. If `pm.customer` is null → attach PM to customer first:
+   ```javascript
+   await stripe.paymentMethods.attach(pmId, { customer: stripeCustomerId });
+   ```
+
+### Files to Check
+
+- [backend/server.js](mdc:backend/server.js) - PaymentIntent creation endpoint
+- [services/paymentService.ts](mdc:services/paymentService.ts) - Client-side payment service
+- [services/paymentMethodService.ts](mdc:services/paymentMethodService.ts) - Payment method listing
+- [supabase/migrations/063_add_stripe_customer_id.sql](mdc:supabase/migrations/063_add_stripe_customer_id.sql) - Customer ID storage
+
+### Anti-Patterns (DO NOT DO)
+
+❌ Creating customer by email lookup (can create duplicates)
+❌ Not storing customer ID in database
+❌ Creating new customer on every payment
+❌ Using different customers for same user across sessions
+❌ Listing payment methods without customer filter
